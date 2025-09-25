@@ -24,6 +24,7 @@ import ModalFactory from 'core/modal_factory';
 import ModalEvents from 'core/modal_events';
 import Item from 'block_stash/item';
 import Templates from 'core/templates';
+import * as Str from 'core/str';
 
 const showModal = async(itemId) => {
     const modal = await buildModal(itemId);
@@ -37,7 +38,10 @@ const buildModal = async(itemId) => {
     return ModalFactory.create({
         title: context.name,
         body: Templates.render('block_stash/item_detail', context),
-        type: ModalFactory.types.CANCEL
+        type: ModalFactory.types.CANCEL,
+        buttons: {
+            cancel: Str.get_string('closebuttontitle', 'core'),
+        },
     });
 };
 

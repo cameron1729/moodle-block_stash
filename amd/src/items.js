@@ -25,6 +25,7 @@ import Drop from 'block_stash/drop';
 import ModalFactory from 'core/modal_factory';
 import ModalEvents from 'core/modal_events';
 import Templates from 'core/templates';
+import * as Str from 'core/str';
 import SimpleDropSnippetMaker from 'block_stash/drop-snippet-maker';
 import DropSnippetMaker from 'block_stash/drop-snippet-shortcode-maker';
 
@@ -59,7 +60,10 @@ const buildModal = async(drop, altsnippetmaker, warnings) => {
     return ModalFactory.create({
         title: drop.get('name'),
         body: Templates.render('block_stash/drop_snippet_dialogue', context),
-        type: ModalFactory.types.CANCEL
+        type: ModalFactory.types.CANCEL,
+        buttons: {
+            cancel: Str.get_string('closebuttontitle', 'core'),
+        },
     });
 };
 

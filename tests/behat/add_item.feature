@@ -22,7 +22,7 @@ Feature: Teachers can add items to the stash block
     And I turn editing mode on
     And I add the "Stash" block
 
-  @javascript
+  @javascript @_file_upload
   Scenario: Add, Edit and delete an item in the stash
     When I follow "Setup"
     And I press "Add an item"
@@ -36,7 +36,7 @@ Feature: Teachers can add items to the stash block
       | Coin      |
     And I follow "In the page"
     And I should see "We recommend that you install"
-    And I press "Close"
+    And I click on "Close" "button" in the ".modal-footer" "css_element"
     And I follow "Edit item 'Coin'"
     And I set the field "Item name" to "Gold circle"
     And I press "Save changes"

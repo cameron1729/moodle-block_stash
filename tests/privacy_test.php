@@ -46,7 +46,7 @@ use block_stash\swap_handler;
  * @author     Frédéric Massart <fred@branchup.tech>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class block_stash_privacy_testcase extends advanced_testcase {
+class privacy_test extends advanced_testcase {
 
     public function setUp(): void {
         if (!class_exists('core_privacy\manager')) {
